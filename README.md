@@ -2,6 +2,12 @@
 
 A local web application for creating vertical (9:16), horizontal (16:9), or both video formats from images and voiceovers.
 
+## Screenshots
+
+### Main interface
+
+![VSG main interface](screenshots/screenshot-0.png)
+
 ## Quick Start
 
 1. Install Python 3 if it is not already installed.
