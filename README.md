@@ -1,41 +1,43 @@
 # VSG | Video Studio Generator
 
-Aplicación web local para crear vídeos verticales (9:16), horizontales (16:9) o ambos a partir de imágenes y locuciones.
+A local web application for creating vertical (9:16), horizontal (16:9), or both video formats from images and voiceovers.
 
-## Inicio rápido
+## Quick Start
 
-1. Instala Python 3 si todavía no está instalado.
-2. Copia las imágenes y los audios en `current` (o selecciona otra carpeta desde la aplicación).
-3. Ejecuta `START.bat`.
-4. Se abrirá la aplicación en el navegador.
-5. Revisa las imágenes, configura audio y formatos y pulsa **Generar vídeos**.
+1. Install Python 3 if it is not already installed.
+2. Copy your images and audio files into the `current` folder (or select another folder from the application).
+3. Run `START.bat`.
+4. The application will open in your web browser.
+5. Review your images, configure audio and output formats, then click **Generate Videos**.
 
-La primera ejecución instala las dependencias necesarias y requiere conexión a Internet.
+On the first launch, the application installs the required dependencies and requires an Internet connection.
 
-## Archivos reconocidos
+## Supported Files
 
-- Imágenes: JPG, JPEG, PNG, WEBP, BMP, GIF, TIFF y AVIF (si FFmpeg puede decodificarlos).
-- Locución vertical: `locution-9-16`.
-- Locución horizontal: `locution-16-9`.
-- Música de fondo opcional: cualquier archivo de audio compatible dentro de `bgmusic/`.
-- Audio: MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, WMA o AIFF.
+- Images: JPG, JPEG, PNG, WEBP, BMP, GIF, TIFF, and AVIF (if supported by FFmpeg).
+- Vertical voiceover: `locution-9-16`.
+- Horizontal voiceover: `locution-16-9`.
+- Optional background music: any compatible audio file inside `bgmusic/`.
+- Audio formats: MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, WMA, or AIFF.
 
-Las extensiones pueden variar. Por compatibilidad también se reconocen los nombres antiguos `locucion-9-16` y `locucion-16-9`. La música es opcional: si `bgmusic/` está vacía, puedes generar vídeos solo con locución o sin audio.
+File extensions may vary. For compatibility, the legacy filenames `locucion-9-16` and `locucion-16-9` are also recognized.
 
-## Uso
+Background music is optional: if `bgmusic/` is empty, you can generate videos with voiceovers only or without audio.
 
-- Las imágenes se ordenan por nombre de forma natural (01, 02, 10). Puedes arrastrarlas, quitarlas o añadir otras desde la interfaz.
-- La duración, transición y zoom se configuran independientemente para cada formato. La duración inicial es de 5 segundos por imagen en vertical (9:16) y 25 segundos en horizontal (16:9).
-- Puedes sustituir las locuciones y ajustar por separado el volumen de cada una. La música de fondo se carga desde `bgmusic`, se selecciona una pista aleatoria al iniciar y tiene un control de volumen independiente (8 % por defecto; locuciones al 100 %). También puedes generar sin audio.
-- Los vídeos MP4 se guardan en la carpeta de trabajo.
+## Usage
 
-## Estructura
+- Images are sorted naturally by filename (01, 02, 10). You can drag and drop, remove, or add images directly from the interface.
+- Duration, transitions, and zoom can be configured independently for each output format. The default duration is 5 seconds per image for vertical videos (9:16) and 25 seconds for horizontal videos (16:9).
+- You can replace voiceovers and adjust the volume of each track independently. Background music is loaded from `bgmusic/`, and a random track is selected when generation starts. It has its own volume control (8% by default; voiceovers are set to 100%). You can also generate videos without audio.
+- Generated MP4 videos are saved in the working folder.
 
-- `current/`: carpeta predeterminada de trabajo.
-- `server.py`: servidor local y API.
-- `engine.py`: motor de generación con FFmpeg.
-- `templates/` y `static/`: interfaz, estilos e icono.
-- `user_audio/`: archivos de audio alternativos cargados desde la interfaz.
-- `START.bat`: arranque de la aplicación.
+## Project Structure
 
-La aplicación solo escucha en `127.0.0.1`. Para cerrarla, cierra la ventana de consola o pulsa `Ctrl+C`.
+- `current/`: Default working folder.
+- `server.py`: Local server and API.
+- `engine.py`: FFmpeg-based video generation engine.
+- `templates/` and `static/`: User interface, styles, and icon.
+- `user_audio/`: Alternative audio files uploaded through the interface.
+- `START.bat`: Application launcher.
+
+The application only listens on `127.0.0.1`. To shut it down, close the console window or press `Ctrl+C`.
